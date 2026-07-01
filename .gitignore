@@ -1,0 +1,5 @@
+target/*
+!target/generated-openapi/
+target/generated-openapi/*
+!target/generated-openapi/src/
+!target/generated-openapi/src/**

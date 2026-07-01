@@ -1,0 +1,58 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.example</groupId>
+  <artifactId>openapi-generator-proof</artifactId>
+  <version>1.0.0-SNAPSHOT</version>
+
+  <properties>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <openapi.useJspecify>true</openapi.useJspecify>
+  </properties>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+      </plugin>
+      <plugin>
+        <groupId>org.openapitools</groupId>
+        <artifactId>openapi-generator-maven-plugin</artifactId>
+        <version>7.23.0</version>
+        <executions>
+          <execution>
+            <id>generate-openapi-code</id>
+            <phase>generate-sources</phase>
+            <goals>
+              <goal>generate</goal>
+            </goals>
+            <configuration>
+              <inputSpec>${project.basedir}/src/main/resources/openapi.yaml</inputSpec>
+              <generatorName>java</generatorName>
+              <output>${project.basedir}/target/generated-openapi</output>
+              <addCompileSourceRoot>false</addCompileSourceRoot>
+              <apiPackage>com.example.generated.api</apiPackage>
+              <modelPackage>com.example.generated.model</modelPackage>
+              <globalProperties>
+                <apis></apis>
+                <models></models>
+                <supportingFiles>false</supportingFiles>
+              </globalProperties>
+              <configOptions>
+                <library>resttemplate</library>
+                <useJakartaEe>true</useJakartaEe>
+                <useJspecify>${openapi.useJspecify}</useJspecify>
+              </configOptions>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>
